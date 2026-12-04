@@ -22,7 +22,7 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://portfolio-xi-seven-ll7hbw5vge.vercel.app";
+const siteUrl = "https://msmirza.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
