@@ -61,6 +61,11 @@ import {
   ChevronRight,
   Eye,
   FileCheck2,
+  HeartPulse,
+  Percent,
+  TrendingUp,
+  Ruler,
+  ReceiptText,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -154,6 +159,11 @@ export const iconMap: Record<string, IconComponent> = {
   "chevron-right": ChevronRight,
   eye: Eye,
   "file-check": FileCheck2,
+  "heart-pulse": HeartPulse,
+  percent: Percent,
+  "trending-up": TrendingUp,
+  ruler: Ruler,
+  receipt: ReceiptText,
 };
 
 export function getIcon(name: string): IconComponent {

@@ -44,7 +44,7 @@ export function TryHackMeBadges({
           <button
             key={b.id}
             onClick={() => onOpen(b.id)}
-            className="group flex flex-col items-center rounded-xl border border-card-border bg-card p-3 text-center transition-all duration-200 hover:-translate-y-1 hover:border-accent/40"
+            className="group flex flex-col items-center rounded-xl border border-card-border bg-card p-3 text-center opacity-60 transition-all duration-200 hover:-translate-y-1 hover:border-accent/40 hover:opacity-100 focus-visible:opacity-100"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

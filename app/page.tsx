@@ -12,6 +12,7 @@ import { Gallery } from "@/sections/gallery";
 import { Publications } from "@/sections/publications";
 import { Testimonials } from "@/sections/testimonials";
 import { Contact } from "@/sections/contact";
+import { SaaSToolzTools } from "@/sections/saastoolz-tools";
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
       <Gallery />
       <Publications />
       <Testimonials />
+      <SaaSToolzTools />
       <Contact />
     </>
   );
