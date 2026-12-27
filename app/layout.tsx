@@ -6,6 +6,9 @@ import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provi
 import { Navbar } from "@/layouts/navbar";
 import { Footer } from "@/layouts/footer";
 import { personalInfo } from "@/data/personal";
+import { services } from "@/data/projects";
+import { siteUrl } from "@/data/site";
+import { WebMcpTools } from "@/components/shared/webmcp-tools";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,8 +24,6 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
 });
-
-const siteUrl = "https://msmirza.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -64,9 +65,9 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
+const person = {
   "@type": "Person",
+  "@id": `${siteUrl}/#person`,
   name: personalInfo.fullName,
   jobTitle: personalInfo.title,
   description: personalInfo.bio,
@@ -84,6 +85,40 @@ const personJsonLd = {
   sameAs: personalInfo.social.map((s) => s.url),
 };
 
+const businessId = `${siteUrl}/#business`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    person,
+    {
+      "@type": ["LocalBusiness", "ProfessionalService"],
+      "@id": businessId,
+      name: personalInfo.fullName,
+      description: personalInfo.bio,
+      url: siteUrl,
+      image: `${siteUrl}/opengraph-image`,
+      email: personalInfo.email,
+      address: person.address,
+      founder: { "@id": person["@id"] },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: personalInfo.fullName,
+      publisher: { "@id": person["@id"] },
+    },
+    ...services.map((s) => ({
+      "@type": "Service",
+      "@id": `${siteUrl}/#service-${s.id}`,
+      name: s.title,
+      description: s.description,
+      provider: { "@id": businessId },
+    })),
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -99,11 +134,11 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
         <a
-          href="#home"
+          href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-foreground"
         >
           Skip to content
@@ -115,6 +150,7 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <WebMcpTools />
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>

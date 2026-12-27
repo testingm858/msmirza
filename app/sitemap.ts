@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://msmirza.com";
+import { sitePages, siteUrl } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: siteUrl, lastModified, changeFrequency: "monthly", priority: 1 },
+    ...sitePages.map((p) => ({
+      url: `${siteUrl}${p.path}`,
+      lastModified,
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
   ];
 }

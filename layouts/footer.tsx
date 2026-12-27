@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { personalInfo } from "@/data/personal";
 import { navLinks } from "@/data/achievements";
 import { Icon } from "@/components/ui/icon";
+import { sitePages } from "@/data/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -11,7 +13,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_1fr_1fr]">
           <div className="max-w-sm">
-            <a href="#home" className="inline-flex items-center gap-2">
+            <Link href="/#home" className="inline-flex items-center gap-2">
               <Image
                 src="/images/logo-b.png"
                 alt={personalInfo.fullName}
@@ -26,7 +28,7 @@ export function Footer() {
                 height={40}
                 className="hidden h-10 w-10 rounded-full dark:block"
               />
-            </a>
+            </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{personalInfo.bio}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {personalInfo.social.map((s) => (
@@ -50,7 +52,7 @@ export function Footer() {
               {navLinks.slice(0, 5).map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     className="text-sm text-muted-foreground transition-colors hover:text-accent"
                   >
                     {link.label}
@@ -66,7 +68,7 @@ export function Footer() {
               {navLinks.slice(5).map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     className="text-sm text-muted-foreground transition-colors hover:text-accent"
                   >
                     {link.label}
@@ -78,6 +80,15 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-border pt-6 text-center text-xs text-muted-foreground">
+          <ul className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
+            {sitePages.map((page) => (
+              <li key={page.path}>
+                <a href={page.path} className="transition-colors hover:text-accent">
+                  {page.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <p>
             &copy; {year} {personalInfo.fullName}. All rights reserved.
           </p>

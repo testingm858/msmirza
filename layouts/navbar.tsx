@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks } from "@/data/achievements";
 import { personalInfo } from "@/data/personal";
@@ -14,6 +15,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
+  // Section links need a leading "/" on the standalone pages.
+  const base = usePathname() === "/" ? "" : "/";
 
   useEffect(() => {
     function onScroll() {
@@ -42,7 +45,7 @@ export function Navbar() {
 
     sections.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [base]);
 
   return (
     <header
@@ -58,7 +61,7 @@ export function Navbar() {
             scrolled && "glass shadow-lg shadow-black/5"
           )}
         >
-          <a href="#home" className="flex items-center gap-2">
+          <a href={`${base}#home`} className="flex items-center gap-2">
             <Image
               src="/images/logo-b.png"
               alt={personalInfo.fullName}
@@ -81,7 +84,7 @@ export function Navbar() {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={`${base}${link.href}`}
                   className={cn(
                     "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                     active === link.href
@@ -129,7 +132,7 @@ export function Navbar() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`${base}${link.href}`}
                     onClick={() => setOpen(false)}
                     className={cn(
                       "block rounded-xl px-4 py-3 text-sm font-medium",
